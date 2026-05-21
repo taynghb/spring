@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <meta charset="UTF-8">
+    <title>Просмотр сотрудника</title>
+</head>
+<body>
+<h1>Просмотр сотрудника</h1>
+
+<div>
+    <p><strong>ID:</strong> <span th:text="${employe.id}"></span></p>
+    <p><strong>Фамилия:</strong> <span th:text="${employe.surname}"></span></p>
+    <p><strong>Имя:</strong> <span th:text="${employe.name}"></span></p>
+    <p><strong>Отчество:</strong> <span th:text="${employe.middleName}"></span></p>
+
+    <p><strong>Должности:</strong></p>
+    <ul th:if="${employe.postes != null && !employe.postes.isEmpty()}">
+        <li th:each="poste : ${employe.postes}">
+            <a th:href="@{/postes/{id}(id=${poste.id})}" th:text="${poste.title}"></a>
+            (Зарплата: <span th:text="${poste.salary}"></span>)
+        </li>
+    </ul>
+    <p th:if="${employe.postes == null || employe.postes.isEmpty()}">Не указана</p>
+</div>
+
+<div>
+    <a th:href="@{/employes/{id}/edit(id=${employe.id})}">Редактировать</a>
+    <a th:href="@{/employes}">Назад к списку</a>
+</div>
+</body>
+</html>

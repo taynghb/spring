@@ -1,0 +1,37 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="ru" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Добавление паспорта</title>-->
+<!--    <link rel="stylesheet" th:href="@{/style.css}">-->
+<!--</head>-->
+<!--<body>-->
+<!--<h1>Добавить паспорт</h1>-->
+
+<!--<div th:if="${errorMessage}" th:text="${errorMessage}"></div>-->
+
+<!--<form th:action="@{/passports/create/{clientId}(clientId=${clientId})}" th:object="${passport}" method="post">-->
+<!--    <div>-->
+<!--        <label>Серия (4 цифры):</label>-->
+<!--        <input type="text" th:field="*{seria}" required pattern="\d{4}" maxlength="4" placeholder="1234"/>-->
+<!--        <div th:if="${#fields.hasErrors('seria')}" th:errors="*{seria}"></div>-->
+<!--    </div>-->
+
+<!--    <div>-->
+<!--        <label>Номер (6 цифр):</label>-->
+<!--        <input type="text" th:field="*{number}" required pattern="\d{6}" maxlength="6" placeholder="123456"/>-->
+<!--        <div th:if="${#fields.hasErrors('number')}" th:errors="*{number}"></div>-->
+<!--    </div>-->
+
+<!--    <div>-->
+<!--        <label>Дата выдачи:</label>-->
+<!--        <input type="date" th:field="*{date_passport}" required/>-->
+<!--        <div th:if="${#fields.hasErrors('date_passport')}" th:errors="*{date_passport}"></div>-->
+<!--    </div>-->
+
+<!--    <button type="submit">Создать</button>-->
+<!--    <a th:href="@{/clients/{id}(id=${clientId})}">Отмена</a>-->
+<!--</form>-->
+
+<!--</body>-->
+<!--</html>-->

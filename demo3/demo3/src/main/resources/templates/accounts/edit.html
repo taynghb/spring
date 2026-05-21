@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <title>Редактирование аккаунта</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+<h1>Редактирование аккаунта</h1>
+
+<form th:action="@{/accounts/{id}(id=${account.id})}" th:object="${account}" method="post">
+    <div>
+        <label>Имя пользователя:</label>
+        <input type="text" th:field="*{username}" required>
+        <label>Пароль:</label>
+        <input type="password" th:field="*{password}" required>
+        <label>Должность:</label>
+        <select th:field="*{poste.id}">
+            <option value="">Выберите должность</option>
+            <option th:each="poste : ${postes}"
+                    th:value="${poste.id}"
+                    th:text="${poste.title}">
+            </option>
+        </select>
+    </div>
+    <div th:if="${#fields.hasErrors('*')}">
+        <ul>
+            <li th:each="err : ${#fields.allErrors()}" th:text="${err.defaultMessage}"></li>
+        </ul>
+    </div>
+    <div>
+        <button type="submit">Сохранить</button>
+        <a href="/accounts">Отмена</a>
+    </div>
+</form>
+</body>
+</html>

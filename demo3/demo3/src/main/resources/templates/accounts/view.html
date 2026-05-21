@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <title>Просмотр аккаунта</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+<h1>Просмотр аккаунта</h1>
+
+<div>
+    <p><strong>ID:</strong> <span th:text="${account.id}">1</span></p>
+    <p><strong>Имя пользователя:</strong> <span th:text="${account.username}">username</span></p>
+    <p><strong>Должность:</strong> <span th:text="${account.poste != null ? account.poste.title : 'Не указана'}">Должность</span></p>
+</div>
+
+<div>
+    <a th:href="@{/accounts/{id}/edit(id=${account.id})}">Редактировать</a>
+    <a href="/accounts">Назад к списку</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Просмотр контракта</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h1>Просмотр контракта</h1>
+
+   <span>ID:</span> <span th:text="${contract.id}">1</span>
+    <span>Ключевая ставка:</span> <span th:text="${contract.keyInterest}">15%</span>
+    <span>Срок:</span> <span th:text="${contract.term}">12</span> месяцев
+   <span>Сумма:</span> <span th:text="${contract.amount}">1000000</span>
+    <h3>Заявки по этому контракту:</h3>
+    <table th:if="${not #lists.isEmpty(contract.requests)}">
+        <thead>
+        <tr>
+            <th>ID заявки</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="request : ${contract.requests}">
+            <td th:text="${request.id}">1</td>
+            <td>
+                <a th:href="@{/requests/{id}(id=${request.id})}">Просмотр</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <p th:if="${#lists.isEmpty(contract.requests)}">Нет заявок по этому контракту</p>
+    <a th:href="@{/contracts/{id}/edit(id=${contract.id})}">Редактировать</a>
+    <a href="/contracts">Назад к списку</a>
+</body>
+</html>

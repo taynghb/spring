@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Контракты</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h1>Список контрактов</h1>
+<form th:action="@{/contracts/search}" method="get">
+    <label>ID договора:</label>
+    <input type="text" name="ID_contract" th:value="${param.ID_contract}" placeholder="Введите номер договора"/>
+   <button type="submit">Поиск</button>
+    <a href="/contracts">Сбросить</a>
+</form>
+<a href="/">На главную</a>
+<a href="/contracts/new" class="button">Добавить договор</a>
+<table>
+    <thead>
+    <tr><th>ID</th><th>Ключевая ставка</th><th>Срок</th><th>Сумма</th><th>Действия</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="contract : ${contracts}">
+        <td th:text="${contract.id}"></td>
+        <td th:text="${contract.keyInterest}"></td>
+        <td th:text="${contract.term}"></td>
+        <td th:text="${contract.amount}"></td>
+        <td>
+            <a th:href="@{/contracts/{id}/edit(id=${contract.id})}">Ред</a>
+            <form th:action="@{/contracts/{id}/delete(id=${contract.id})}" method="post">
+                <button type="submit" onclick="return confirm('Удалить?')">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

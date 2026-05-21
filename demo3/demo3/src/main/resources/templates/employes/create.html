@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Новый сотрудник</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h1>Новый сотрудник</h1>
+
+<form th:action="@{/employes}" th:object="${employe}" method="post">
+    <div>
+        <label>Фамилия:</label>
+        <input type="text" th:field="*{surname}" required/>
+    </div>
+    <div>
+        <label>Имя:</label>
+        <input type="text" th:field="*{name}" required/>
+    </div>
+    <div>
+        <label>Отчество:</label>
+        <input type="text" th:field="*{middleName}"/>
+    </div>
+
+    <div>
+        <label>Должности:</label>
+        <div th:each="poste : ${postes}">
+            <input type="checkbox"
+                   name="posteIds"
+                   th:value="${poste.id}"
+                   th:id="'poste_' + ${poste.id}"/>
+            <label th:for="'poste_' + ${poste.id}" th:text="${poste.title} + ' (' + ${poste.salary} + ')'">
+                Должность
+            </label>
+        </div>
+        <small>Можно выбрать несколько должностей</small>
+    </div>
+
+    <div>
+        <button type="submit">Сохранить</button>
+        <a th:href="@{/employes}">Отмена</a>
+    </div>
+</form>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Список клиентов</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h1>Список клиентов</h1>
+
+<div th:if="${successMessage}" th:text="${successMessage}"></div>
+<div th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+<a href="/">на главную</a>
+<a th:href="@{/clients/new}">Добавить клиента</a>
+
+<div>
+    <form th:action="@{/clients/search}" method="get">
+        <input type="text" name="fullName" placeholder="Поиск по ФИО" th:value="${searchFullName}">
+        <input type="text" name="phoneNumber" placeholder="Поиск по телефону" th:value="${searchPhoneNumber}">
+        <button type="submit">Поиск</button>
+        <a th:href="@{/clients}">Сбросить</a>
+    </form>
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>ФИО</th>
+        <th>Телефон</th>
+        <th>Email</th>
+        <th>Адрес</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="client : ${clients}">
+        <td th:text="${client.id}"></td>
+        <td th:text="${client.fullName}"></td>
+        <td th:text="${client.phoneNumber}"></td>
+        <td th:text="${client.email}"></td>
+        <td th:text="${client.address}"></td>
+        <td th:text="${client.passport != null ? client.passport.seria + ' ' + client.passport.number : ''}"></td><td>
+            <a th:href="@{/clients/{id}(id=${client.id})}">Просмотр</a>
+            <a th:href="@{/clients/{id}/edit(id=${client.id})}">Редактировать</a>
+            <form th:action="@{/clients/{id}/delete(id=${client.id})}" method="post" style="display:inline;">
+                <button type="submit" onclick="return confirm('Вы уверены?')">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    <tr th:if="${clients.isEmpty()}">
+        <td colspan="7">Клиенты не найдены</td>
+    </tr>
+    </tbody>
+</table>
+
+<div th:if="${totalPages > 0}">
+    <a th:if="${currentPage > 0}" th:href="@{/clients(page=${currentPage - 1}, size=${size})}">Предыдущая</a>
+    <span>Страница [[${currentPage + 1}]] из [[${totalPages}]]</span>
+    <a th:if="${currentPage + 1 < totalPages}" th:href="@{/clients(page=${currentPage + 1}, size=${size})}">Следующая</a>
+</div>
+
+</body>
+</html>

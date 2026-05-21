@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Список заявок</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h1>Список заявок</h1>
+
+<div th:if="${successMessage}" th:text="${successMessage}" style="color: green;"></div>
+<div th:if="${errorMessage}" th:text="${errorMessage}" style="color: red;"></div>
+
+<div>
+    <a href="/">На главную</a> |
+    <a th:href="@{/requests/new}">Создать заявку</a>
+</div>
+
+<br/>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Дата заявки</th>
+        <th>Клиент</th>
+        <th>Титул</th>
+        <th>Договор</th>
+        <th>Сотрудник</th>
+        <th>Сумма долга</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item : ${requests}">
+        <td th:text="${item.id}"></td>
+        <td th:text="${#temporals.format(item.requestDate, 'dd.MM.yyyy')}"></td>
+        <td th:text="${item.client != null ? item.client.fullName : ''}"></td>
+        <td th:text="${item.title != null ? item.title.service: ''}"></td>
+        <td th:text="${item.contract != null ? item.contract.amount : ''}"></td>
+        <td th:text="${item.employe != null ? item.employe.surname : ''}"></td>
+        <td th:text="${#numbers.formatDecimal(item.debt, 0, 2)}"></td>
+        <td>
+            <a th:href="@{/requests/{id}(id=${item.id})}">Просмотр</a>
+            <a th:href="@{/requests/{id}/edit(id=${item.id})}">Редактировать</a>
+            <form th:action="@{/requests/{id}/delete(id=${item.id})}" method="post" style="display:inline;">
+                <button type="submit" onclick="return confirm('Вы уверены?')">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    <tr th:if="${requests.isEmpty()}">
+        <td colspan="8">Заявки не найдены</td>
+    </tr>
+    </tbody>
+</table>
+
+<div th:if="${totalPages > 0}">
+    <a th:if="${currentPage > 0}" th:href="@{/requests(page=${currentPage - 1}, size=${size})}">Предыдущая</a>
+    <span>Страница [[${currentPage + 1}]] из [[${totalPages}]]</span>
+    <a th:if="${currentPage + 1 < totalPages}" th:href="@{/requests(page=${currentPage + 1}, size=${size})}">Следующая</a>
+</div>
+
+</body>
+</html>

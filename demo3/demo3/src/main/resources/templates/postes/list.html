@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <meta charset="UTF-8">
+    <title>Должности</title>
+</head>
+<body>
+<h1>Список должностей</h1>
+<form th:action="@{/postes/search}" method="get">
+    <label>Код должности:</label>
+    <input type="text" name="ID_post" th:value="${param.ID_post}"/>
+    <label>Название:</label>
+    <input type="text" name="title_post" th:value="${param.title_post}"/>
+    <button type="submit">Поиск</button>
+    <a href="/postes">Сбросить</a>
+</form>
+<a href="/" class="button">На главную</a>
+<a href="/postes/new" class="button">Добавить должность</a>
+<table>
+    <thead>
+    <tr><th>ID</th><th>Название</th><th>Зарплата</th><th>Действия</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="poste : ${postes}">
+        <td th:text="${poste.id}"></td>
+        <td th:text="${poste.title}"></td>
+        <td th:text="${poste.salary}"></td>
+        <td>
+            <a th:href="@{/postes/{id}/edit(id=${poste.id})}" class="button">Ред</a>
+            <form th:action="@{/postes/{id}/delete(id=${poste.id})}" method="post" style="display:inline;">
+                <button type="submit" class="button" onclick="return confirm('Удалить?')">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

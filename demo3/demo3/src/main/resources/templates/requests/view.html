@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Просмотр заявки</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<h1>Просмотр заявки</h1>
+
+<div th:if="${errorMessage}" th:text="${errorMessage}" style="color: red;"></div>
+
+<div>
+    <p><strong>ID:</strong> <span th:text="${request.id}"></span></p>
+    <p><strong>Дата заявки:</strong> <span th:text="${#dates.format(request.requestDate, 'dd.MM.yyyy')}"></span></p>
+    <p><strong>Клиент:</strong> <span th:text="${request.client != null ? request.client.fullName : ''}"></span></p>
+    <p><strong>Титул:</strong> <span th:text="${request.title != null ? request.title.name : ''}"></span></p>
+    <p><strong>Договор:</strong> <span th:text="${request.contract != null ? request.contract.number : ''}"></span></p>
+    <p><strong>Сотрудник:</strong> <span th:text="${request.employe != null ? request.employe.fullName : ''}"></span></p>
+    <p><strong>Сумма долга:</strong> <span th:text="${#numbers.formatDecimal(request.debt, 0, 2)}"></span></p>
+</div>
+
+<div>
+    <a th:href="@{/requests/{id}/edit(id=${request.id})}">Редактировать</a> |
+    <a th:href="@{/requests}">Назад к списку</a>
+</div>
+
+</body>
+</html>

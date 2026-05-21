@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование клиента</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h1>Редактировать клиента</h1>
+
+<form th:action="@{/clients/{id}/update(id=${client.id})}" th:object="${client}" method="post">
+    <input type="hidden" th:field="*{id}">
+
+    <div>
+        <label for="fullName">ФИО:</label>
+        <input id="fullName"
+               type="text"
+               th:field="*{fullName}"
+               th:classappend="${#fields.hasErrors('fullName')} ? 'input-error' : ''">
+
+        <div th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+    </div>
+
+    <div>
+        <label for="phoneNumber">Номер телефона:</label>
+        <input id="phoneNumber"
+               type="text"
+               th:field="*{phoneNumber}"
+               th:classappend="${#fields.hasErrors('phoneNumber')} ? 'input-error' : ''">
+
+        <div th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}"></div>
+    </div>
+
+    <div>
+        <label for="email">Email:</label>
+        <input id="email"
+               type="email"
+               th:field="*{email}"
+               th:classappend="${#fields.hasErrors('email')} ? 'input-error' : ''">
+
+        <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+    </div>
+
+    <div>
+        <label for="address">Адрес:</label>
+        <input id="address"
+               type="text"
+               th:field="*{address}"
+               th:classappend="${#fields.hasErrors('address')} ? 'input-error' : ''">
+
+        <div th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></div>
+    </div>
+
+    <button type="submit">Сохранить</button>
+    <a th:href="@{/clients}">Отмена</a>
+</form>
+
+</body>
+</html>

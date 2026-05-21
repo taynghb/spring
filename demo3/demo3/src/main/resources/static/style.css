@@ -1,0 +1,241 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #6874E8;       /* Основной синий цвет */
+    --secondary-color: #E8F0FF;     /* Вторичный синий цвет */
+    --light-bg: #F5F7FA;            /* Светлый фон страницы */
+    --white: #FFFFFF;               /* Белый цвет */
+    --yellow: #F6E9AA;              /* Для кнопок */
+    --light_yellow: #f3eed2;
+    --text-color: #333333;          /* Основной цвет текста */
+    --text-light: #666666;          /* Светлый цвет текста */
+    --border-color: #E0E0E0;        /* Цвет границ */
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Тень по умолчанию */
+    --transition: all 0.3s ease;    /* Плавные переходы */
+    --danger-color: #e74c3c;        /* Цвет для кнопки удаления */
+}
+
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--light-bg);
+    padding: 30px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* ==================== */
+/* Стили для формы поиска */
+/* ==================== */
+form[th\:action="@{/accounts/search}"] {
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 20px;
+    border: 1px solid var(--border-color);
+}
+
+form[th\:action="@{/accounts/search}"] label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 5px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+form[th\:action="@{/accounts/search}"] input[type="text"] {
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    font-size: 16px;
+    min-width: 220px;
+    background-color: var(--secondary-color);
+    transition: var(--transition);
+    outline: none;
+}
+
+form[th\:action="@{/accounts/search}"] input[type="text"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(104, 116, 232, 0.2);
+    background-color: var(--white);
+}
+
+/* Кнопки в форме поиска */
+form[th\:action="@{/accounts/search}"] button,
+form[th\:action="@{/accounts/search}"] a {
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+form[th\:action="@{/accounts/search}"] button {
+    background-color: var(--primary-color);
+    color: var(--white);
+    box-shadow: var(--shadow);
+}
+
+form[th\:action="@{/accounts/search}"] button:hover {
+    background-color: #525ed6;
+    transform: translateY(-2px);
+}
+
+form[th\:action="@{/accounts/search}"] a {
+    background-color: var(--yellow);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+form[th\:action="@{/accounts/search}"] a:hover {
+    background-color: var(--light_yellow);
+    transform: translateY(-2px);
+}
+
+/* ==================== */
+/* Кнопка создания нового аккаунта */
+/* ==================== */
+div > a[href="/accounts/new"] {
+    display: inline-block;
+    background-color: var(--white);
+    color: var(--primary-color);
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--primary-color);
+    transition: var(--transition);
+}
+
+div > a[href="/accounts/new"]:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+/* ==================== */
+/* Стили для таблицы */
+/* ==================== */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+    border: 1px solid var(--border-color);
+}
+
+/* Шапка таблицы */
+thead tr {
+    background-color: var(--primary-color);
+}
+
+th {
+    padding: 18px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--white);
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Тело таблицы */
+tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+tbody tr:last-child {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background-color: var(--secondary-color);
+}
+
+td {
+    padding: 16px;
+    color: var(--text-color);
+    vertical-align: middle;
+}
+
+/* Стили для действий в таблице */
+td:last-child {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+td a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background-color: var(--secondary-color);
+    transition: var(--transition);
+    font-size: 14px;
+    border: 1px solid transparent;
+}
+
+td a:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+    transform: translateY(-1px);
+}
+
+/* Кнопка удаления в таблице */
+td form {
+    display: inline;
+}
+
+td form button {
+    background-color: var(--danger-color);
+    color: var(--white);
+    border: none;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+td form button:hover {
+    background-color: #c0392b;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+}

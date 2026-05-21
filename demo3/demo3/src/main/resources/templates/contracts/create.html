@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Создание контракта</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h1>Создание нового контракта</h1>
+
+<div th:if="${param.error}">
+    Ошибка: <span th:text="${param.error}"></span>
+</div>
+
+<form th:action="@{/contracts}" th:object="${contract}" method="post">
+        <label for="keyInterest">Ключевая ставка (%):</label>
+        <input type="number" id="keyInterest" th:field="*{keyInterest}" required>
+        <label for="term">Срок (месяцев):</label>
+        <input type="number" id="term" th:field="*{term}" required>
+        <label for="amount">Сумма:</label>
+        <input type="number" id="amount" th:field="*{amount}" step="0.01" required>
+        <button type="submit">Сохранить</button>
+        <a href="/contracts">Отмена</a>
+</form>
+</body>
+</html>

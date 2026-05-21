@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <meta charset="UTF-8">
+    <title>Список сотрудников</title>
+</head>
+<body>
+<h1>Список сотрудников</h1>
+
+<a th:href="@{/}">На главную</a>
+<a th:href="@{/employes/new}">Добавить сотрудника</a>
+
+<form th:action="@{/employes/search}" method="get">
+    <label>Фамилия:</label>
+    <input type="text" name="surname" th:value="${searchSurname}" placeholder="Введите фамилию"/>
+
+    <label>Имя:</label>
+    <input type="text" name="name" th:value="${searchName}" placeholder="Введите имя"/>
+
+    <label>Должность:</label>
+    <select name="posteId">
+        <option value="">Все должности</option>
+        <option th:each="poste : ${postes}"
+                th:value="${poste.id}"
+                th:text="${poste.title}"
+                th:selected="${searchPosteId != null && searchPosteId == poste.id}">
+        </option>
+    </select>
+
+    <button type="submit">Поиск</button>
+    <a th:href="@{/employes}">Сбросить</a>
+</form>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Фамилия</th>
+        <th>Имя</th>
+        <th>Отчество</th>
+        <th>Должности</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="employe : ${employes}">
+        <td th:text="${employe.id}"></td>
+        <td th:text="${employe.surname}"></td>
+        <td th:text="${employe.name}"></td>
+        <td th:text="${employe.middleName}"></td>
+        <td>
+            <!-- Отображение должностей -->
+            <span th:if="${employe.postes != null && !employe.postes.isEmpty()}">
+                <span th:each="poste, iterStat : ${employe.postes}">
+                    <span th:text="${poste.title}"></span>
+                    <span th:if="!${iterStat.last}">, </span>
+                </span>
+            </span>
+            <span th:if="${employe.postes == null || employe.postes.isEmpty()}">
+                Не указана
+            </span>
+        </td>
+        <td>
+            <a th:href="@{/employes/{id}(id=${employe.id})}">Просмотр</a>
+            <a th:href="@{/employes/{id}/edit(id=${employe.id})}">Редактировать</a>
+            <form th:action="@{/employes/{id}/delete(id=${employe.id})}" method="post" style="display:inline;">
+                <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button type="submit" onclick="return confirm('Удалить сотрудника?')">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

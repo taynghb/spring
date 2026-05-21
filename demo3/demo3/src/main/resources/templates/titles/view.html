@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Просмотр услуги</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<h1>Просмотр услуги</h1>
+
+<div th:if="${errorMessage}" th:text="${errorMessage}" style="color: red;"></div>
+
+<div>
+    <p><strong>ID:</strong> <span th:text="${title.id}"></span></p>
+    <p><strong>Название услуги:</strong> <span th:text="${title.service}"></span></p>
+
+    <h3>Связанные заявки:</h3>
+    <table border="1" th:if="${not #lists.isEmpty(title.requests)}">
+        <thead>
+        <tr>
+            <th>ID заявки</th>
+            <th>Дата</th>
+            <th>Клиент</th>
+            <th>Сумма долга</th>
+        </thead>
+        <tbody>
+        <tr th:each="request : ${title.requests}">
+            <td><a th:href="@{/requests/{id}(id=${request.id})}" th:text="${request.id}"></a></td>
+            <td th:text="${#dates.format(request.requestDate, 'dd.MM.yyyy')}"></td>
+            <td th:text="${request.client != null ? request.client.fullName : ''}"></td>
+            <td th:text="${#numbers.formatDecimal(request.debt, 0, 2)}"></td>
+        </tr>
+        </tbody>
+    </table>
+    <p th:if="${#lists.isEmpty(title.requests)}">Нет связанных заявок</p>
+</div>
+
+<div>
+    <a th:href="@{/titles/{id}/edit(id=${title.id})}">Редактировать</a> |
+    <a th:href="@{/titles}">Назад к списку</a>
+</div>
+
+</body>
+</html>

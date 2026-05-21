@@ -1,0 +1,44 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="ru" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Список паспортов</title>-->
+<!--    <link rel="stylesheet" th:href="@{/style.css}">-->
+<!--</head>-->
+<!--<body>-->
+<!--<h1>Список паспортов</h1>-->
+
+<!--<div th:if="${successMessage}" th:text="${successMessage}"></div>-->
+<!--<div th:if="${errorMessage}" th:text="${errorMessage}"></div>-->
+
+<!--<a th:href="@{/clients}">Назад к клиентам</a>-->
+<!--<a th:href="@{/passports/new}">Добавить паспорт</a>-->
+
+<!--<table>-->
+<!--    <thead>-->
+<!--    <tr>-->
+<!--        <th>ID</th>-->
+<!--        <th>Серия</th>-->
+<!--        <th>Номер</th>-->
+<!--        <th>Дата выдачи</th>-->
+<!--        <th>Действия</th>-->
+<!--    </tr>-->
+<!--    </thead>-->
+<!--    <tbody>-->
+<!--    <tr th:each="passport : ${passports}">-->
+<!--        <td th:text="${passport.id}"></td>-->
+<!--        <td th:text="${passport.seria}"></td>-->
+<!--        <td th:text="${passport.number}"></td>-->
+<!--        <td th:text="${passport.date_passport}"></td>-->
+<!--        <td>-->
+<!--            <a th:href="@{/passports/{id}/edit(id=${passport.id})}">Редактировать</a>-->
+<!--            <form th:action="@{/passports/{id}/delete(id=${passport.id})}" method="post" style="display:inline;">-->
+<!--                <button type="submit" onclick="return confirm('Вы уверены?')">Удалить</button>-->
+<!--            </form>-->
+<!--        </td>-->
+<!--    </tr>-->
+<!--    </tbody>-->
+<!--</table>-->
+
+<!--</body>-->
+<!--</html>-->
